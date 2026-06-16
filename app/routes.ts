@@ -12,4 +12,5 @@ export default [
     route("new", "routes/bill/bill.new.tsx"),
     route(":id", "routes/bill/bill.$id.tsx"),
   ]),
+  route("*", "routes/404.tsx"),
 ] satisfies RouteConfig
