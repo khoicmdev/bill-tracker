@@ -17,6 +17,4 @@ export interface IBill {
   amount: number
   category: Categories
   note?: string
-  dueDate?: Date
-  isPaid?: boolean
 }

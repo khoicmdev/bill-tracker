@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <div className="flex flex-col h-svh">
       <header className="bg-white h-20 w-full px-6 py-4 border-b-2">
-        <h1 className="text-3xl font-bold text-gray-900">Bill Tracker Dashboard</h1>
+        <h1 className="text-3xl font-bold text-gray-900">Expense Tracker Dashboard</h1>
       </header>
       <main className="flex-1 bg-gray-100">
         <div id="main-spacing" className="max-w-7xl mx-auto mt-8">
