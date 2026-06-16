@@ -1,3 +1,10 @@
-import { type RouteConfig, index } from "@react-router/dev/routes"
+import { type RouteConfig, index, route, prefix } from "@react-router/dev/routes"
 
-export default [index("routes/home.tsx")] satisfies RouteConfig
+export default [
+  index("routes/home.tsx"),
+  ...prefix("bill", [
+    index("routes/bill/bill.index.tsx"),
+    route("new", "routes/bill/bill.new.tsx"),
+    route(":id", "routes/bill/bill.$id.tsx"),
+  ]),
+] satisfies RouteConfig
