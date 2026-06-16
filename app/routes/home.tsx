@@ -1,16 +1,26 @@
-import { Button } from "~/components/ui/button"
+import Analytics from "~/components/analytics";
+import BillList from "~/components/bill-list";
 
 export default function Home() {
+
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <div className="flex flex-col h-svh">
+      <header className="bg-white h-20 w-full px-6 py-4 border-b-2">
+        <h1 className="text-3xl font-bold text-gray-900">Bill Tracker Dashboard</h1>
+      </header>
+      <main className="flex-1 bg-gray-100">
+        <div id="main-spacing" className="max-w-7xl mx-auto mt-8">
+          {/* Chart rows */}
+          <Analytics />
+          {/* Bill rows */}
+          <BillList />
         </div>
-      </div>
+      </main>
+
+      <footer className="border-t-2 bottom-0">
+        <p className="text-sm text-gray-500 text-center py-4">© 2026 Bill Tracker. All rights reserved.</p>
+      </footer>
     </div>
   )
 }
