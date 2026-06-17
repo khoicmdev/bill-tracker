@@ -47,13 +47,8 @@ export function useBillForm(initValue?: IBill): UseBillFormReturn {
     setError(null)
 
     try {
-      // if (mode === "create") {
-      //   // call create api here
-      // } else if (mode === "update" && id) {
-      //   // ==call update api here
-      // }
       const newBill: IBill = {
-        id: faker.string.uuid(),
+        id: mode === "create" ? faker.string.uuid() : id!,
         title: title,
         amount: amount,
         category: category,

@@ -14,33 +14,46 @@ import {
   TableRow,
 } from "./ui/table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
+import { Button } from "./ui/button";
+import { Plus } from "lucide-react";
+import { useNavigate } from "react-router";
 
 export default function BillList() {
-  const [store, setStore] = useLocalStorage(BILL_LIST_KEY, []);
-  const [data, setData] = useState<IBill[]>([]);
+  const [store, setStore] = useLocalStorage<IBill[]>(BILL_LIST_KEY, []);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    // mimic loading list of bill once
-    async function loading() {
+    // Seed with default data only when localStorage is empty
+    async function seedIfEmpty() {
       setLoading(true);
       try {
         await new Promise((res) => setTimeout(res, 400));
-        setData(BILL_LIST);
-        setStore(data);
+        if (!store || store.length === 0) {
+          setStore(BILL_LIST);
+        }
       } finally {
         setLoading(false);
       }
-
     }
 
-    loading();
+    seedIfEmpty();
   }, []);
 
   return (
     <Card className="mt-8 p-4">
+      <div className="flex justify-end">
+        <Button variant="outline" onClick={() => navigate('/bill')}>
+          <Plus />
+          Add Bill
+        </Button>
+      </div>
       <section>
-        {data.length > 0 ? <>
+        {loading ? (
+          <div className="flex items-center justify-center">
+            <Spinner className="size-8" />
+          </div>
+        ) : store.length > 0 ? <>
           <Table>
             <TableHeader>
               <TableRow>
@@ -51,7 +64,7 @@ export default function BillList() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {data.map(bill => (
+              {store.map((bill: IBill) => (
                 <TableRow key={bill.id}>
                   <TableCell className="font-medium">{bill.title}</TableCell>
                   <TableCell>{bill.category}</TableCell>
@@ -71,9 +84,7 @@ export default function BillList() {
             </TableBody>
           </Table>
         </> : (
-          <div className="flex items-center justify-center">
-            <Spinner className="size-8" />
-          </div>
+          <p className="text-center text-muted-foreground py-8">No bills yet. Create one!</p>
         )}
       </section>
     </Card>

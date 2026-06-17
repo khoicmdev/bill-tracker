@@ -19,13 +19,11 @@ export default function BillNew() {
   const onCancel = () => {
     if (form.isDirty) {
       const ok = window.confirm('Discard unsaved changes?');
-
       if (!ok) return;
     }
     dialogRef.current?.close();
     navigate("/");
   }
-
 
   return <BillEditor
     mode="create"
