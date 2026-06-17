@@ -12,12 +12,3 @@ export const MONTHS = [
   "November",
   "December",
 ]
-
-export const CATEGORIES = [
-  "utilities",
-  "housing",
-  "transportation",
-  "food",
-  "entertainment",
-  "other",
-]

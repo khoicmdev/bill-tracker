@@ -1,4 +1,4 @@
-import { Outlet } from "react-router";
+import { Link, Outlet } from "react-router";
 import Analytics from "~/components/analytics";
 import BillList from "~/components/bill-list";
 
@@ -16,13 +16,13 @@ export default function Home() {
           <Analytics />
           {/* Bill rows */}
           <BillList />
-          <Outlet />
         </div>
       </main>
 
       <footer className="border-t-2 bottom-0">
         <p className="text-sm text-gray-500 text-center py-4">© 2026 Bill Tracker. All rights reserved.</p>
       </footer>
+      <Outlet />
     </div>
   )
 }

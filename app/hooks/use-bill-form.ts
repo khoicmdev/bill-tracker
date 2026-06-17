@@ -24,13 +24,13 @@ interface UseBillFormReturn {
   error: string | null
 }
 
-export function useBillForm(initValue: IBill): UseBillFormReturn {
-  const [title, setTitle] = useState<string>(initValue.title || "")
-  const [amount, setAmount] = useState<number>(initValue.amount || 0)
+export function useBillForm(initValue?: IBill): UseBillFormReturn {
+  const [title, setTitle] = useState<string>(initValue?.title || "")
+  const [amount, setAmount] = useState<number>(initValue?.amount || 0)
   const [category, setCategory] = useState<Categories>(
-    initValue.category || "utilities"
+    initValue?.category || "utilities"
   )
-  const [note, setNote] = useState<string>(initValue.note || "")
+  const [note, setNote] = useState<string>(initValue?.note || "")
   // form utilities
   const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null)
