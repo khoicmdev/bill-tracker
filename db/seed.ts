@@ -1,6 +1,7 @@
 import type { ChartData } from "chart.js"
 import { faker } from "@faker-js/faker"
-import { CATEGORIES, MONTHS } from "~/model/chart.model"
+import { MONTHS } from "~/model/chart.model"
+import { CATEGORIES, type IBill } from "~/model/bill.model"
 
 export const DefaultBarData: ChartData<"bar", number[]> = {
   labels: MONTHS,
@@ -25,7 +26,7 @@ export const DefaultPieChart: ChartData<"pie"> = {
       label: "Spending by category",
       data: CATEGORIES.map(() => faker.number.int({ min: 0, max: 1000 })),
       backgroundColor: [
-        "rgba(255, 99, 132, 0.2)",
+        "rgba(255, 99, 132, 0.2)", 
         "rgba(54, 162, 235, 0.2)",
         "rgba(255, 206, 86, 0.2)",
         "rgba(75, 192, 192, 0.2)",
@@ -44,3 +45,12 @@ export const DefaultPieChart: ChartData<"pie"> = {
     },
   ],
 }
+
+export const BILL_LIST: IBill[] = Array.from({ length: 5 }, (_, i) => ({
+  id: faker.string.uuid(),
+  title: faker.commerce.productName(),
+  amount: faker.number.int({ min: 10, max: 500 }),
+  category: faker.helpers.arrayElement(CATEGORIES),
+  currency: "$",
+  note: faker.lorem.sentence(),
+}))

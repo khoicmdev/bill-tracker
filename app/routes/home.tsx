@@ -1,3 +1,4 @@
+import { Outlet } from "react-router";
 import Analytics from "~/components/analytics";
 import BillList from "~/components/bill-list";
 
@@ -15,6 +16,7 @@ export default function Home() {
           <Analytics />
           {/* Bill rows */}
           <BillList />
+          <Outlet />
         </div>
       </main>
 
