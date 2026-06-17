@@ -88,7 +88,7 @@ export default function BillList() {
                     <Button variant='outline' size='icon' className='cursor-pointer' onClick={() => navigate(`/bill/${bill.id}`)}>
                       <Edit size={16} cursor={'pointer'}></Edit>
                     </Button>
-                    <Button variant='outline' size='icon' className='cursor-pointer' onClick={() => handleDelete(bill.id)}>
+                    <Button variant='outline' size='icon' className='cursor-pointer text-red-500 hover:bg-red-500 hover:text-white' onClick={() => handleDelete(bill.id)}>
                       <Trash size={16} cursor={'pointer'}></Trash>
                     </Button>
                   </TableCell>
