@@ -1,27 +1,41 @@
-import { useEffect, useState } from "react";
-import { Card } from "./ui/card";
-import { BILL_LIST_KEY, type IBill } from "~/model/bill.model";
+import { Edit, Plus, Trash } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router";
 import { useLocalStorage } from "~/hooks/use-local-storage";
+import { BILL_LIST_KEY, CATEGORIES, type IBill } from "~/model/bill.model";
 import { BILL_LIST } from "../../db/seed";
+import { Button } from "./ui/button";
+import { Card } from "./ui/card";
 import { Spinner } from "./ui/spinner";
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
-} from "./ui/table"
+  TableRow
+} from "./ui/table";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
-import { Button } from "./ui/button";
-import { Delete, Edit, Plus, Trash } from "lucide-react";
-import { useNavigate } from "react-router";
+import { useDebounce } from "~/hooks/use-debounce";
 
 export default function BillList() {
   const [store, setStore] = useLocalStorage<IBill[]>(BILL_LIST_KEY, []);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  // search/filter
+  const [search, setSearch] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const debouncedSearch = useDebounce(search);
+
+  const filteredBills = useMemo(() => {
+    return store.filter(b => {
+      const matchesSearch = b.title.toLowerCase().includes(debouncedSearch.toLowerCase());
+      const matchesCategory = selectedCategory === 'all' || b.category === selectedCategory;
+
+      return matchesCategory && matchesSearch;
+    });
+  }, [store, debouncedSearch, selectedCategory]);
+  const categoryOptions = ['all', ...CATEGORIES];
 
   useEffect(() => {
     // Seed with default data only when localStorage is empty
@@ -46,7 +60,28 @@ export default function BillList() {
 
   return (
     <Card className="mt-8 p-4">
-      <div className="flex justify-end">
+      <div className="flex items-center gap-3 mb-4">
+        {/* Search input */}
+        <input
+          type="text"
+          placeholder="Search by title..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="border rounded-md px-3 py-1.5 text-sm flex-1 outline-none focus:ring-2 focus:ring-ring"
+        />
+        {/* Category filter */}
+        <select
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+          className="border rounded-md px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-ring"
+        >
+          {categoryOptions.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat.charAt(0).toUpperCase() + cat.slice(1)}
+            </option>
+          ))}
+        </select>
+        {/* Add bill button */}
         <Button variant="outline" onClick={() => navigate('/bill')}>
           <Plus />
           Add Bill
@@ -57,7 +92,11 @@ export default function BillList() {
           <div className="flex items-center justify-center">
             <Spinner className="size-8" />
           </div>
-        ) : store.length > 0 ? <>
+        ) : store.length === 0 ? (
+          <p className="text-center text-muted-foreground py-8">No bills yet. Create one!</p>
+        ) : filteredBills.length === 0 ? (
+          <p className="text-center text-muted-foreground py-8">No bills match your search.</p>
+        ) : <>
           <Table>
             <TableHeader>
               <TableRow>
@@ -69,7 +108,7 @@ export default function BillList() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {store.map((bill: IBill) => (
+              {filteredBills.map((bill: IBill) => (
                 <TableRow key={bill.id}>
                   <TableCell className="font-medium">{bill.title}</TableCell>
                   <TableCell>{bill.category}</TableCell>
@@ -96,9 +135,7 @@ export default function BillList() {
               ))}
             </TableBody>
           </Table>
-        </> : (
-          <p className="text-center text-muted-foreground py-8">No bills yet. Create one!</p>
-        )}
+        </>}
       </section>
     </Card>
   );
