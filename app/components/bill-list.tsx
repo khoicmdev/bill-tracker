@@ -15,7 +15,7 @@ import {
 } from "./ui/table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
-import { Plus } from "lucide-react";
+import { Delete, Edit, Plus, Trash } from "lucide-react";
 import { useNavigate } from "react-router";
 
 export default function BillList() {
@@ -40,6 +40,10 @@ export default function BillList() {
     seedIfEmpty();
   }, []);
 
+  function handleDelete(id: string) {
+    setStore(store.filter((b) => b.id !== id));
+  }
+
   return (
     <Card className="mt-8 p-4">
       <div className="flex justify-end">
@@ -61,6 +65,7 @@ export default function BillList() {
                 <TableHead>Category</TableHead>
                 <TableHead className="text-right">Amount</TableHead>
                 <TableHead className="max-w-[150px] w-[150px]">Note</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -78,6 +83,14 @@ export default function BillList() {
                         <p className="max-w-[300px] whitespace-normal">{bill.note}</p>
                       </TooltipContent>
                     </Tooltip>
+                  </TableCell>
+                  <TableCell className="text-right flex gap-2 justify-end items-center">
+                    <Button variant='outline' size='icon' className='cursor-pointer' onClick={() => navigate(`/bill/${bill.id}`)}>
+                      <Edit size={16} cursor={'pointer'}></Edit>
+                    </Button>
+                    <Button variant='outline' size='icon' className='cursor-pointer' onClick={() => handleDelete(bill.id)}>
+                      <Trash size={16} cursor={'pointer'}></Trash>
+                    </Button>
                   </TableCell>
                 </TableRow>
               ))}
